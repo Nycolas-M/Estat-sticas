@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatística Educa - Aprenda Estatística de Forma Interativa</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background-color: var(--light);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .nav-tab:hover {
+            background-color: #e9ecef;
+        }
+
+        .nav-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .topic-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .topic-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .topic-number {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            height: 400px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .data-input {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .data-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .comparison-chart {
+            height: 300px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .definition-list {
+            list-style-type: none;
+            margin: 1rem 0;
+        }
+
+        .definition-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .definition-list strong {
+            color: var(--primary);
+        }
+
+        .example-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        .calculation-box {
+            background-color: #e8f4fd;
+            border: 1px solid var(--primary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .calculation-step {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 4px;
+            border-left: 3px solid var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            border-top: 1px solid #eaeaea;
+            margin-top: 2rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+            
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Estatística Educa</h1>
+            <p>Aprenda Estatística de Forma Interativa e Visual</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-target="home">Início</button>
+                <button class="nav-tab" data-target="introduction">O que é Estatística?</button>
+                <button class="nav-tab" data-target="frequency-tables">Tabelas de Frequência</button>
+                <button class="nav-tab" data-target="charts">Tipos de Gráficos</button>
+                <button class="nav-tab" data-target="histograms">Histogramas</button>
+                <button class="nav-tab" data-target="practice">Prática Interativa</button>
+            </div>
+        </div>
+
+        <!-- Seção Início -->
+        <section id="home" class="content-section active">
+            <h2 class="section-title">Bem-vindo ao Estatística Educa</h2>
+            <p>Este site oferece uma abordagem interativa para o estudo de estatística, com exemplos práticos, visualizações dinâmicas e exercícios para consolidar o aprendizado.</p>
+            
+            <div class="chart-container">
+                <canvas id="welcomeChart"></canvas>
+            </div>
+            
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <h3><span class="topic-number">1</span>Introdução à Estatística</h3>
+                    <p>Conceitos básicos e importância da estatística na análise de dados.</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">2</span>Tabelas de Frequência</h3>
+                    <p>Como organizar dados em tabelas de frequência absoluta e relativa.</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">3</span>Gráficos Estatísticos</h3>
+                    <p>Visualizações dinâmicas que respondem aos seus dados e configurações.</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">4</span>Histogramas</h3>
+                    <p>Representação gráfica da distribuição de frequências de dados contínuos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção O que é Estatística -->
+        <section id="introduction" class="content-section">
+            <h2 class="section-title">O que é Estatística?</h2>
+            
+            <div class="info-card">
+                <h3>Definição</h3>
+                <p>A Estatística é a ciência que se dedica à coleta, organização, análise, interpretação e apresentação de dados. Ela nos permite transformar dados brutos em informações úteis para a tomada de decisões.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Divisões da Estatística</h3>
+                <p>A Estatística pode ser dividida em duas grandes áreas:</p>
+                <ul class="definition-list">
+                    <li><strong>Estatística Descritiva:</strong> Organiza e descreve os dados através de tabelas, gráficos e medidas resumo (média, mediana, moda, desvio padrão, etc.). Seu objetivo é resumir e apresentar as características principais de um conjunto de dados.</li>
+                    <li><strong>Estatística Inferencial:</strong> Utiliza os dados de uma amostra para fazer inferências e tirar conclusões sobre uma população maior. Envolve testes de hipóteses, intervalos de confiança e previsões.</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Importância da Estatística</h3>
+                <ul class="definition-list">
+                    <li>Auxilia na tomada de decisões baseadas em dados</li>
+                    <li>Permite identificar padrões e tendências</li>
+                    <li>Facilita a comunicação de informações complexas</li>
+                    <li>É fundamental em pesquisas científicas</li>
+                    <li>Aplicável em diversas áreas: economia, saúde, educação, etc.</li>
+                </ul>
+            </div>
+            
+            <div class="calculation-box">
+                <h3>Exemplo de Cálculo: Média Aritmética</h3>
+                <p><strong>Problema:</strong> Calcular a média das notas de 5 alunos: 7, 8, 6, 9, 5</p>
+                
+                <div class="calculation-step">
+                    <strong>Passo 1:</strong> Somar todos os valores<br>
+                    7 + 8 + 6 + 9 + 5 = 35
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 2:</strong> Dividir pela quantidade de valores<br>
+                    35 ÷ 5 = 7
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Resultado:</strong> A média das notas é 7
+                </div>
+                
+                <p><strong>Fórmula:</strong> Média = (Σx) / n</p>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="statisticsChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Seção Tabelas de Frequência -->
+        <section id="frequency-tables" class="content-section">
+            <h2 class="section-title">Tabelas de Frequência</h2>
+            
+            <div class="info-card">
+                <h3>Definições Importantes</h3>
+                <ul class="definition-list">
+                    <li><strong>Dados Brutos:</strong> São os dados originais, como foram coletados, sem nenhuma organização ou tratamento.</li>
+                    <li><strong>Rol:</strong> É a organização dos dados brutos em ordem crescente ou decrescente.</li>
+                    <li><strong>Frequência Absoluta (fi):</strong> É o número de vezes que cada valor aparece no conjunto de dados.</li>
+                    <li><strong>Frequência Relativa (fr):</strong> É a razão entre a frequência absoluta e o total de observações. Pode ser expressa em decimal ou porcentagem. <br><em>fr = fi / n</em></li>
+                    <li><strong>Frequência Acumulada (Fac):</strong> É a soma das frequências absolutas até determinado valor.</li>
+                </ul>
+            </div>
+            
+            <div class="calculation-box">
+                <h3>Exemplo de Cálculo: Tabela de Frequência</h3>
+                <p><strong>Problema:</strong> Criar tabela de frequência para os dados: 3, 5, 7, 5, 8, 3, 9, 5, 7, 3</p>
+                
+                <div class="calculation-step">
+                    <strong>Passo 1:</strong> Organizar em Rol (ordem crescente)<br>
+                    3, 3, 3, 5, 5, 5, 7, 7, 8, 9
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 2:</strong> Calcular Frequência Absoluta (fi)<br>
+                    - Valor 3: aparece 3 vezes<br>
+                    - Valor 5: aparece 3 vezes<br>
+                    - Valor 7: aparece 2 vezes<br>
+                    - Valor 8: aparece 1 vez<br>
+                    - Valor 9: aparece 1 vez
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 3:</strong> Calcular Frequência Relativa (fr)<br>
+                    Total de dados (n) = 10<br>
+                    - fr(3) = 3/10 = 0,30 (30%)<br>
+                    - fr(5) = 3/10 = 0,30 (30%)<br>
+                    - fr(7) = 2/10 = 0,20 (20%)<br>
+                    - fr(8) = 1/10 = 0,10 (10%)<br>
+                    - fr(9) = 1/10 = 0,10 (10%)
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 4:</strong> Calcular Frequência Acumulada (Fac)<br>
+                    - Fac(3) = 3<br>
+                    - Fac(5) = 3 + 3 = 6<br>
+                    - Fac(7) = 6 + 2 = 8<br>
+                    - Fac(8) = 8 + 1 = 9<br>
+                    - Fac(9) = 9 + 1 = 10
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h3>Tabela de Frequência Resultante</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Valor (xi)</th>
+                            <th>Freq. Absoluta (fi)</th>
+                            <th>Freq. Relativa (fr)</th>
+                            <th>Freq. Acumulada (Fac)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>0,30 (30%)</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>3</td>
+                            <td>0,30 (30%)</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>2</td>
+                            <td>0,20 (20%)</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>1</td>
+                            <td>0,10 (10%)</td>
+                            <td>9</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>1</td>
+                            <td>0,10 (10%)</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td><strong>10</strong></td>
+                            <td><strong>1,00 (100%)</strong></td>
+                            <td><strong>-</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="data-input">
+                <h3>Criação de Tabelas de Frequência</h3>
+                <div class="input-group">
+                    <label for="rawData">Insira seus dados (separados por vírgula):</label>
+                    <input type="text" id="rawData" placeholder="Ex: 7, 5, 8, 6, 7, 9, 5, 6, 7, 8">
+                </div>
+                <button class="btn" id="generateFrequencyTableBtn">Gerar Tabela de Frequência</button>
+            </div>
+            
+            <div id="frequencyTableResult"></div>
+        </section>
+
+        <!-- Seção Tipos de Gráficos -->
+        <section id="charts" class="content-section">
+            <h2 class="section-title">Tipos de Gráficos Estatísticos</h2>
+            
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <h3><span class="topic-number">1</span>Gráfico de Barras</h3>
+                    <p>Utilizado para comparar valores entre diferentes categorias. As barras podem ser horizontais ou verticais.</p>
+                    <p><strong>Quando usar:</strong> Comparação de categorias distintas (ex: vendas por região, preferências, etc.)</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">2</span>Gráfico de Linhas</h3>
+                    <p>Ideal para mostrar tendências e mudanças ao longo do tempo.</p>
+                    <p><strong>Quando usar:</strong> Dados temporais, evolução de valores, séries históricas</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">3</span>Gráfico de Setores (Pizza)</h3>
+                    <p>Mostra a proporção de cada categoria em relação ao todo. Cada fatia representa uma porcentagem do total.</p>
+                    <p><strong>Quando usar:</strong> Mostrar partes de um todo, composição percentual</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">4</span>Gráfico de Colunas</h3>
+                    <p>Similar ao gráfico de barras, mas com colunas verticais adjacentes (sem espaços). Muito usado para mostrar frequências de dados agrupados em classes.</p>
+                    <p><strong>Quando usar:</strong> Distribuição de frequências, dados agrupados em intervalos</p>
+                </div>
+                <div class="topic-card">
+                    <h3><span class="topic-number">5</span>Gráfico de Dispersão</h3>
+                    <p>Mostra a relação entre duas variáveis através de pontos em um plano cartesiano.</p>
+                    <p><strong>Quando usar:</strong> Analisar correlação entre variáveis, identificar padrões</p>
+                </div>
+            </div>
+            
+            <div class="calculation-box">
+                <h3>Exemplo de Cálculo: Porcentagens para Gráfico de Pizza</h3>
+                <p><strong>Problema:</strong> Calcular as porcentagens para um gráfico de pizza com os dados: A=30, B=25, C=20, D=15, E=10</p>
+                
+                <div class="calculation-step">
+                    <strong>Passo 1:</strong> Calcular o total<br>
+                    30 + 25 + 20 + 15 + 10 = 100
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 2:</strong> Calcular porcentagem de cada categoria<br>
+                    - A: (30/100) × 100 = 30%<br>
+                    - B: (25/100) × 100 = 25%<br>
+                    - C: (20/100) × 100 = 20%<br>
+                    - D: (15/100) × 100 = 15%<br>
+                    - E: (10/100) × 100 = 10%
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 3:</strong> Verificar se a soma é 100%<br>
+                    30% + 25% + 20% + 15% + 10% = 100% ✓
+                </div>
+                
+                <p><strong>Resultado:</strong> As fatias do gráfico de pizza terão esses percentuais.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Dicas para Criar Bons Gráficos</h3>
+                <ul class="definition-list">
+                    <li>Escolha o tipo de gráfico adequado para seus dados</li>
+                    <li>Use títulos claros e descritivos</li>
+                    <li>Identifique os eixos com suas respectivas unidades</li>
+                    <li>Use cores contrastantes e legíveis</li>
+                    <li>Evite poluição visual - mantenha o gráfico simples</li>
+                    <li>Inclua legendas quando necessário</li>
+                </ul>
+            </div>
+            
+            <div class="data-input">
+                <h3>Visualização Interativa</h3>
+                <div class="controls">
+                    <button class="btn" id="barChartBtn">Gráfico de Barras</button>
+                    <button class="btn btn-outline" id="pieChartBtn">Gráfico de Pizza</button>
+                    <button class="btn btn-outline" id="lineChartBtn">Gráfico de Linha</button>
+                </div>
+                
+                <div class="input-group">
+                    <label for="chartData">Dados (separados por vírgula):</label>
+                    <input type="text" id="chartData" value="30, 25, 20, 15, 10">
+                </div>
+                <div class="input-group">
+                    <label for="chartLabels">Rótulos (separados por vírgula):</label>
+                    <input type="text" id="chartLabels" value="Categoria A, Categoria B, Categoria C, Categoria D, Categoria E">
+                </div>
+                <button class="btn" id="updateChartBtn">Atualizar Gráfico</button>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="chartCanvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Seção Histogramas -->
+        <section id="histograms" class="content-section">
+            <h2 class="section-title">Histogramas</h2>
+            
+            <div class="info-card">
+                <h3>O que é um Histograma?</h3>
+                <p>O histograma é um gráfico de barras verticais que representa a distribuição de frequências de dados quantitativos agrupados em classes ou intervalos. Diferente do gráfico de barras comum, no histograma as barras são adjacentes (coladas), sem espaços entre elas.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Características do Histograma</h3>
+                <ul class="definition-list">
+                    <li>Barras verticais adjacentes (sem espaços)</li>
+                    <li>Eixo horizontal: classes ou intervalos de valores</li>
+                    <li>Eixo vertical: frequência (absoluta ou relativa)</li>
+                    <li>A área de cada barra é proporcional à frequência</li>
+                    <li>Usado para dados contínuos ou agrupados em classes</li>
+                </ul>
+            </div>
+            
+            <div class="calculation-box">
+                <h3>Exemplo de Cálculo: Construção de Histograma</h3>
+                <p><strong>Problema:</strong> Construir um histograma para as alturas (cm) de 20 alunos: 
+                152, 158, 163, 167, 172, 155, 160, 165, 170, 175, 
+                154, 159, 164, 168, 173, 156, 161, 166, 171, 176</p>
+                
+                <div class="calculation-step">
+                    <strong>Passo 1:</strong> Encontrar valores mínimo e máximo<br>
+                    Mínimo = 152 cm, Máximo = 176 cm
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 2:</strong> Calcular a amplitude total<br>
+                    Amplitude = 176 - 152 = 24 cm
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 3:</strong> Definir número de classes (usando √n)<br>
+                    √20 ≈ 4,47 → usar 5 classes
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 4:</strong> Calcular amplitude de classe<br>
+                    Amplitude de classe = 24 ÷ 5 = 4,8 → usar 5 cm
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 5:</strong> Definir as classes e contar frequências<br>
+                    - 150-155: 152, 155, 154 → 3 alunos<br>
+                    - 155-160: 158, 159, 156 → 3 alunos<br>
+                    - 160-165: 163, 160, 164, 161 → 4 alunos<br>
+                    - 165-170: 167, 165, 168, 166 → 4 alunos<br>
+                    - 170-175: 172, 170, 173, 171 → 4 alunos<br>
+                    - 175-180: 175, 176 → 2 alunos
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h3>Tabela de Frequência para o Histograma</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Classe (altura em cm)</th>
+                            <th>Frequência</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>150 ├ 155</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>155 ├ 160</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>160 ├ 165</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>165 ├ 170</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>170 ├ 175</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>175 ├ 180</td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="info-card">
+                <h3>Interpretação do Histograma</h3>
+                <p>O histograma permite visualizar:</p>
+                <ul class="definition-list">
+                    <li><strong>Distribuição dos dados:</strong> Como os valores estão espalhados</li>
+                    <li><strong>Tendência central:</strong> Onde se concentra a maioria dos dados</li>
+                    <li><strong>Dispersão:</strong> Quão espalhados estão os valores</li>
+                    <li><strong>Assimetria:</strong> Se a distribuição é simétrica ou assimétrica</li>
+                    <li><strong>Valores atípicos:</strong> Dados que fogem do padrão</li>
+                </ul>
+            </div>
+            
+            <div class="data-input">
+                <h3>Criar Histograma Interativo</h3>
+                <div class="input-group">
+                    <label for="histogramData">Insira dados para o histograma (separados por vírgula):</label>
+                    <input type="text" id="histogramData" placeholder="Ex: 152, 158, 163, 167, 172, 155, 160, 165, 170, 175">
+                </div>
+                <div class="input-group">
+                    <label for="classInterval">Intervalo de classe:</label>
+                    <input type="number" id="classInterval" value="5">
+                </div>
+                <button class="btn" id="generateHistogramBtn">Gerar Histograma</button>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="histogramCanvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Seção Prática Interativa -->
+        <section id="practice" class="content-section">
+            <h2 class="section-title">Prática Interativa</h2>
+            
+            <div class="calculation-box">
+                <h3>Exemplo de Cálculo: Mediana</h3>
+                <p><strong>Problema:</strong> Encontrar a mediana dos valores: 12, 7, 9, 15, 18, 20, 11</p>
+                
+                <div class="calculation-step">
+                    <strong>Passo 1:</strong> Ordenar os dados<br>
+                    7, 9, 11, 12, 15, 18, 20
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 2:</strong> Identificar a posição da mediana<br>
+                    Número de elementos (n) = 7<br>
+                    Posição = (n + 1) / 2 = (7 + 1) / 2 = 4
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Passo 3:</strong> Encontrar o valor na posição 4<br>
+                    O 4º valor é 12
+                </div>
+                
+                <div class="calculation-step">
+                    <strong>Resultado:</strong> A mediana é 12
+                </div>
+                
+                <p><strong>Observação:</strong> Quando n é par, a mediana é a média dos dois valores centrais.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Exercício 1: Interpretação de Gráfico</h3>
+                <p>Analise o gráfico abaixo e responda às perguntas:</p>
+                
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="exerciseChart"></canvas>
+                </div>
+                
+                <div class="questions">
+                    <div class="input-group">
+                        <label>1. Qual categoria tem a maior frequência?</label>
+                        <input type="text" id="answer1">
+                    </div>
+                    <div class="input-group">
+                        <label>2. Qual é a diferença entre a categoria com maior e menor frequência?</label>
+                        <input type="text" id="answer2">
+                    </div>
+                    <button class="btn" id="checkAnswersBtn">Verificar Respostas</button>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3>Exercício 2: Criação de Tabela de Frequência</h3>
+                <p>Com os dados fornecidos, crie uma tabela de frequência:</p>
+                
+                <div class="data-input">
+                    <p><strong>Dados:</strong> 12, 15, 18, 22, 25, 30, 35, 12, 18, 22, 25, 30, 35, 40, 45, 22, 25, 30</p>
+                    <div class="input-group">
+                        <label for="classNumber">Número de classes:</label>
+                        <input type="number" id="classNumber" min="3" max="8" value="5">
+                    </div>
+                    <button class="btn" id="generateExerciseTableBtn">Gerar Minha Tabela</button>
+                </div>
+                
+                <div id="exerciseTableResult"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Desenvolvido para estudo de Estatística Visual | Estatística Educa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos do DOM
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const contentSections = document.querySelectorAll('.content-section');
+        
+        // Elementos de gráficos
+        const welcomeChartCanvas = document.getElementById('welcomeChart');
+        const statisticsChartCanvas = document.getElementById('statisticsChart');
+        const chartCanvas = document.getElementById('chartCanvas');
+        const histogramCanvas = document.getElementById('histogramCanvas');
+        const exerciseChartCanvas = document.getElementById('exerciseChart');
+        
+        // Botões
+        const barChartBtn = document.getElementById('barChartBtn');
+        const pieChartBtn = document.getElementById('pieChartBtn');
+        const lineChartBtn = document.getElementById('lineChartBtn');
+        const updateChartBtn = document.getElementById('updateChartBtn');
+        const generateFrequencyTableBtn = document.getElementById('generateFrequencyTableBtn');
+        const generateHistogramBtn = document.getElementById('generateHistogramBtn');
+        const checkAnswersBtn = document.getElementById('checkAnswersBtn');
+        const generateExerciseTableBtn = document.getElementById('generateExerciseTableBtn');
+
+        // Variáveis para os gráficos
+        let welcomeChart = null;
+        let statisticsChart = null;
+        let mainChart = null;
+        let histogramChart = null;
+        let exerciseChart = null;
+        let currentChartType = 'bar';
+
+        // Navegação entre abas
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-target');
+                
+                // Atualizar aba ativa
+                navTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Mostrar seção correspondente
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === target) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Inicializar gráficos específicos se necessário
+                if (target === 'home' && !welcomeChart) {
+                    createWelcomeChart();
+                } else if (target === 'introduction' && !statisticsChart) {
+                    createStatisticsChart();
+                } else if (target === 'charts' && !mainChart) {
+                    createMainChart();
+                } else if (target === 'histograms' && !histogramChart) {
+                    createSampleHistogram();
+                } else if (target === 'practice' && !exerciseChart) {
+                    createExerciseChart();
+                }
+            });
+        });
+
+        // Função para criar gráfico de boas-vindas
+        function createWelcomeChart() {
+            const ctx = welcomeChartCanvas.getContext('2d');
+            welcomeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tabelas', 'Gráficos', 'Histogramas', 'Exercícios'],
+                    datasets: [{
+                        label: 'Conteúdos Disponíveis',
+                        data: [95, 90, 85, 80],
+                        backgroundColor: [
+                            'rgba(52, 152, 219, 0.7)',
+                            'rgba(46, 204, 113, 0.7)',
+                            'rgba(155, 89, 182, 0.7)',
+                            'rgba(241, 196, 15, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(52, 152, 219, 1)',
+                            'rgba(46, 204, 113, 1)',
+                            'rgba(155, 89, 182, 1)',
+                            'rgba(241, 196, 15, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Nível de Conteúdo (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Conteúdos Disponíveis no Estatística Educa',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função para criar gráfico de estatística
+        function createStatisticsChart() {
+            const ctx = statisticsChartCanvas.getContext('2d');
+            statisticsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Estatística Descritiva', 'Estatística Inferencial'],
+                    datasets: [{
+                        data: [60, 40],
+                        backgroundColor: [
+                            'rgba(52, 152, 219, 0.7)',
+                            'rgba(46, 204, 113, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(52, 152, 219, 1)',
+                            'rgba(46, 204, 113, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Divisões da Estatística',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função para criar gráfico principal
+        function createMainChart() {
+            if (mainChart) {
+                mainChart.destroy();
+            }
+            
+            const chartData = document.getElementById('chartData').value.split(',').map(val => parseInt(val.trim()));
+            const chartLabels = document.getElementById('chartLabels').value.split(',').map(label => label.trim());
+            
+            const ctx = chartCanvas.getContext('2d');
+            
+            let config = {
+                type: currentChartType,
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: 'Valores',
+                        data: chartData,
+                        backgroundColor: 'rgba(52, 152, 219, 0.7)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {},
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Gráfico Interativo',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    }
+                }
+            };
+            
+            // Configurações específicas para cada tipo de gráfico
+            if (currentChartType === 'bar') {
+                config.options.scales = {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Valores'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Categorias'
+                        }
+                    }
+                };
+            } else if (currentChartType === 'line') {
+                config.data.datasets[0].fill = true;
+                config.data.datasets[0].tension = 0.3;
+                config.data.datasets[0].backgroundColor = 'rgba(52, 152, 219, 0.2)';
+                config.options.scales = {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Valores'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Categorias'
+                        }
+                    }
+                };
+            } else if (currentChartType === 'pie') {
+                // Cores diferentes para cada fatia no gráfico de pizza
+                const backgroundColors = [
+                    'rgba(52, 152, 219, 0.7)',
+                    'rgba(46, 204, 113, 0.7)',
+                    'rgba(155, 89, 182, 0.7)',
+                    'rgba(241, 196, 15, 0.7)',
+                    'rgba(230, 126, 34, 0.7)'
+                ];
+                config.data.datasets[0].backgroundColor = backgroundColors.slice(0, chartData.length);
+                config.options.plugins.legend = {
+                    position: 'right'
+                };
+            }
+            
+            mainChart = new Chart(ctx, config);
+        }
+
+        // Função para criar histograma de exemplo
+        function createSampleHistogram() {
+            if (histogramChart) {
+                histogramChart.destroy();
+            }
+            
+            const ctx = histogramCanvas.getContext('2d');
+            histogramChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['150-155', '155-160', '160-165', '165-170', '170-175', '175-180'],
+                    datasets: [{
+                        label: 'Frequência',
+                        data: [3, 3, 4, 4, 4, 2],
+                        backgroundColor: 'rgba(52, 152, 219, 0.7)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Frequência'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Altura (cm)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Distribuição de Alturas de Alunos',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função para criar gráfico de exercício
+        function createExerciseChart() {
+            const ctx = exerciseChartCanvas.getContext('2d');
+            exerciseChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio'],
+                    datasets: [{
+                        label: 'Vendas (em milhares)',
+                        data: [45, 60, 75, 50, 90],
+                        backgroundColor: 'rgba(52, 152, 219, 0.7)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Vendas (milhares)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Vendas Mensais - 2023',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função para gerar tabela de frequência
+        function generateFrequencyTable() {
+            const rawDataInput = document.getElementById('rawData').value;
+            if (!rawDataInput) {
+                alert('Por favor, insira um conjunto de dados.');
+                return;
+            }
+            
+            const rawData = rawDataInput.split(',').map(val => parseInt(val.trim())).filter(val => !isNaN(val));
+            if (rawData.length === 0) {
+                alert('Por favor, insira dados válidos.');
+                return;
+            }
+            
+            // Ordenar os dados
+            const sortedData = [...rawData].sort((a, b) => a - b);
+            
+            // Calcular frequências
+            const frequencyMap = {};
+            rawData.forEach(value => {
+                frequencyMap[value] = (frequencyMap[value] || 0) + 1;
+            });
+            
+            const uniqueValues = Object.keys(frequencyMap).map(Number).sort((a, b) => a - b);
+            
+            // Calcular frequências acumuladas e relativas
+            let cumulativeFrequency = 0;
+            const total = rawData.length;
+            
+            const tableRows = uniqueValues.map(value => {
+                const frequency = frequencyMap[value];
+                cumulativeFrequency += frequency;
+                const relativeFrequency = (frequency / total * 100).toFixed(2);
+                
+                return `
+                    <tr>
+                        <td>${value}</td>
+                        <td>${frequency}</td>
+                        <td>${relativeFrequency}%</td>
+                        <td>${cumulativeFrequency}</td>
+                    </tr>
+                `;
+            });
+            
+            // Gerar HTML da tabela
+            const tableResult = document.getElementById('frequencyTableResult');
+            tableResult.innerHTML = `
+                <h3>Sua Tabela de Frequência:</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Valor (xi)</th>
+                            <th>Freq. Absoluta (fi)</th>
+                            <th>Freq. Relativa (fr)</th>
+                            <th>Freq. Acumulada (Fac)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows.join('')}
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td><strong>${total}</strong></td>
+                            <td><strong>100%</strong></td>
+                            <td><strong>-</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Dados ordenados (Rol):</strong> ${sortedData.join(', ')}</p>
+            `;
+        }
+
+        // Função para gerar histograma interativo
+        function generateInteractiveHistogram() {
+            const histogramDataInput = document.getElementById('histogramData').value;
+            if (!histogramDataInput) {
+                alert('Por favor, insira dados para o histograma.');
+                return;
+            }
+            
+            const dataSet = histogramDataInput.split(',').map(val => parseInt(val.trim())).filter(val => !isNaN(val));
+            if (dataSet.length === 0) {
+                alert('Por favor, insira dados válidos.');
+                return;
+            }
+            
+            const classInterval = parseInt(document.getElementById('classInterval').value) || 5;
+            
+            // Calcular estatísticas básicas
+            const min = Math.min(...dataSet);
+            const max = Math.max(...dataSet);
+            const range = max - min;
+            const numClasses = Math.ceil(range / classInterval);
+            
+            // Criar classes
+            const classes = [];
+            let lowerBound = min;
+            for (let i = 0; i < numClasses; i++) {
+                const upperBound = lowerBound + classInterval;
+                classes.push({
+                    lower: lowerBound,
+                    upper: upperBound,
+                    frequency: 0
+                });
+                lowerBound = upperBound;
+            }
+            
+            // Calcular frequências
+            dataSet.forEach(value => {
+                for (let i = 0; i < classes.length; i++) {
+                    if (value >= classes[i].lower && value < classes[i].upper) {
+                        classes[i].frequency++;
+                        break;
+                    }
+                    // Última classe inclui o valor máximo
+                    if (i === classes.length - 1 && value === classes[i].upper) {
+                        classes[i].frequency++;
+                    }
+                }
+            });
+            
+            // Preparar dados para o gráfico
+            const labels = classes.map(cls => `${cls.lower}-${cls.upper}`);
+            const frequencies = classes.map(cls => cls.frequency);
+            
+            // Atualizar histograma
+            if (histogramChart) {
+                histogramChart.destroy();
+            }
+            
+            const ctx = histogramCanvas.getContext('2d');
+            histogramChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Frequência',
+                        data: frequencies,
+                        backgroundColor: 'rgba(52, 152, 219, 0.7)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Frequência'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Classes'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Histograma dos Seus Dados',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função para verificar respostas do exercício
+        function checkAnswers() {
+            const answer1 = document.getElementById('answer1').value.trim().toLowerCase();
+            const answer2 = document.getElementById('answer2').value.trim();
+            
+            let correct1 = false;
+            let correct2 = false;
+            
+            if (answer1 === 'maio') {
+                correct1 = true;
+                document.getElementById('answer1').style.backgroundColor = '#d4edda';
+            } else {
+                document.getElementById('answer1').style.backgroundColor = '#f8d7da';
+            }
+            
+            if (answer2 === '45' || answer2 === '45 mil') {
+                correct2 = true;
+                document.getElementById('answer2').style.backgroundColor = '#d4edda';
+            } else {
+                document.getElementById('answer2').style.backgroundColor = '#f8d7da';
+            }
+            
+            if (correct1 && correct2) {
+                alert('Parabéns! Todas as respostas estão corretas!');
+            } else {
+                alert('Algumas respostas estão incorretas. Tente novamente!');
+            }
+        }
+
+        // Função para gerar tabela de exercício
+        function generateExerciseTable() {
+            const classNumber = parseInt(document.getElementById('classNumber').value) || 5;
+            const dataSet = [12, 15, 18, 22, 25, 30, 35, 12, 18, 22, 25, 30, 35, 40, 45, 22, 25, 30];
+            
+            // Ordenar os dados
+            dataSet.sort((a, b) => a - b);
+            
+            // Calcular estatísticas básicas
+            const min = Math.min(...dataSet);
+            const max = Math.max(...dataSet);
+            const range = max - min;
+            const classInterval = Math.ceil(range / classNumber);
+            
+            // Criar classes
+            const classes = [];
+            let lowerBound = min;
+            for (let i = 0; i < classNumber; i++) {
+                const upperBound = lowerBound + classInterval;
+                classes.push({
+                    lower: lowerBound,
+                    upper: upperBound,
+                    frequency: 0
+                });
+                lowerBound = upperBound;
+            }
+            
+            // Calcular frequências
+            dataSet.forEach(value => {
+                for (let i = 0; i < classes.length; i++) {
+                    if (value >= classes[i].lower && value < classes[i].upper) {
+                        classes[i].frequency++;
+                        break;
+                    }
+                    // Última classe inclui o valor máximo
+                    if (i === classes.length - 1 && value === classes[i].upper) {
+                        classes[i].frequency++;
+                    }
+                }
+            });
+            
+            // Gerar HTML da tabela
+            const tableResult = document.getElementById('exerciseTableResult');
+            tableResult.innerHTML = `
+                <h4>Sua Tabela de Frequência:</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Classe</th>
+                            <th>Frequência Absoluta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${classes.map(cls => `
+                            <tr>
+                                <td>${cls.lower} |- ${cls.upper}</td>
+                                <td>${cls.frequency}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <p><strong>Total de dados:</strong> ${dataSet.length}</p>
+            `;
+        }
+
+        // Event Listeners
+        barChartBtn.addEventListener('click', () => {
+            currentChartType = 'bar';
+            createMainChart();
+            updateActiveChartButton(barChartBtn);
+        });
+        
+        pieChartBtn.addEventListener('click', () => {
+            currentChartType = 'pie';
+            createMainChart();
+            updateActiveChartButton(pieChartBtn);
+        });
+        
+        lineChartBtn.addEventListener('click', () => {
+            currentChartType = 'line';
+            createMainChart();
+            updateActiveChartButton(lineChartBtn);
+        });
+        
+        updateChartBtn.addEventListener('click', createMainChart);
+        generateFrequencyTableBtn.addEventListener('click', generateFrequencyTable);
+        generateHistogramBtn.addEventListener('click', generateInteractiveHistogram);
+        checkAnswersBtn.addEventListener('click', checkAnswers);
+        generateExerciseTableBtn.addEventListener('click', generateExerciseTable);
+
+        // Função para atualizar botão ativo do gráfico
+        function updateActiveChartButton(activeButton) {
+            const chartButtons = [barChartBtn, pieChartBtn, lineChartBtn];
+            chartButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn !== activeButton) {
+                    btn.classList.add('btn-outline');
+                }
+            });
+            activeButton.classList.add('active');
+            activeButton.classList.remove('btn-outline');
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            createWelcomeChart();
+            createMainChart();
+            updateActiveChartButton(barChartBtn);
+        });
+    </script>
+</body>
+</html>
